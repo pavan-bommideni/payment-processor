@@ -1,38 +1,37 @@
 
 
-\# Spring Boot Integration with Confluent Kafka 
+# Spring Boot Integration with Confluent Kafka 
 
 
 
-\## Payment Flow
+## Payment Flow
 
-\### Payment Ingestor Service
+### Payment Processor Service
 
+This service is going consume the message from Kafka topic , Refer kafka package for all the Consumer implementation. Kafka configuration is setup is application.properties.
 
 
-\- REST API /api/payments - POST
 
-&#x20;  - This API is going to do validate the details and produce the message to Kafka topic , Refer kafka package for all the Producer implementation. Kafka configuration is setup is application.properties.
+## Confluent Kafka Setup
 
 
 
-\## Confluent Kafka Setup
+- Sign up and Setup Confluent Account
 
+- Sign into the Confluent Cloud Console
 
+- Creating a new cluster
 
-\- Sign up and Setup Confluent Account
+- After cluster creation - obtain Kafka cluster bootstrap server configuration
 
-\- Sign into the Confluent Cloud Console
+- Select Basic Authentication Mechanism and generate the API configuration
 
-\- Creating a new cluster
+- Copy CLUSTER API KEY and CLUSTER API SECRET
 
-\- After cluster creation - obtain Kafka cluster bootstrap server configuration
+- Update Kafka bootstrap server details, APIKEY and SECRET in project application.properties file.
 
-\- Select Basic Authentication Mechanism and generate the API configuration
 
-\- Copy CLUSTER API KEY and CLUSTER API SECRET
 
-\- Update Kafka bootstrap server details, APIKEY and SECRET in project application.properties file.
 
 
 
@@ -59,32 +58,23 @@
 
 
 
+## Reference
 
 
 
-\## Reference
+### Payment-ingestor - Producer application for sending the messages to this payment-processor
 
+- Repository Link :  https://github.com/pavan-bommideni/payment-ingestor
 
+## Tech Stack
 
-\### Payment-processor - Consumer application for reading the messages from this payment-ingestor
+**Stack:** Java 21, Spring boot, H2 , Confluent Kafka
 
-\- Repository Link :  
 
-\## Tech Stack
 
+## Documentation
 
-
-\*\*Stack:\*\* Java 21, Spring boot, H2 , Confluent Kafka
-
-
-
-
-
-\## Documentation
-
-
-
-\[Confluent Kafka Documentation](https://developer.confluent.io/get-started/spring-boot/#introduction)
+[Confluent Kafka Documentation](https://developer.confluent.io/get-started/spring-boot/#introduction)
 
 
 
